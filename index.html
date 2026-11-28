@@ -9,14 +9,202 @@
 </head>
 
 <body>
-    <h1>Browse</h1>
+    <header>
+        <h1 id="logo">SuperGrocer </h1>
+        <nav>
+            <ul>
+                <li><a href="#" id="homebtn">Home</a></li>
+                <li><a href="#" id="browsebtn">Browse</a></li>
+                <li><a href="#" id="aboutbtn">About</a></li>
+                <li><a href="#" id="cartbtn">Cart <span id="cartnum">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <div id="products">
+
+    <main>
+        <div id="home">
+            <section id="mainhome">
+                <div id="welcome-msg">
+                    <h2>Welcome to SuperGrocer!</h2>
+                    <p>The best place to find high-quality products at fair prices.</p>
+                    <button id="shop-now">I would like to shop now!</button>
+                </div>
+
+                <section id="categshop">
+                    <h2>SHOP BY CATEGORY</h2>
+                    <div id="shopbycategory"></div>
+                </section>
+
+                <section id="featured-products">
+                    <h2>TODAYS FEATURED PRODUCTS:</h2>
+                    <div id="feat-products-grid"></div>
+                </section>
+            </section>
+
+        </div>
+
+        <div id="browse">
+            <h2>Browse</h2>
+            <div id="filters">
+
+                <details open>
+                    <summary>Names</summary>
+                    <label for="search">Search for a product:</label>
+                    <input type="text" id="search" placeholder="Search products...">
+                </details>
+
+                <details open>
+                    <summary>Categories</summary>
+                    <div id="categories"></div>
+                </details>
+
+                <details>
+                    <summary>Rating</summary>
+
+                    <input type="checkbox" class="stars-rating" id="rating1" value="1">
+                    <label for="rating1">★+</label>
+
+                    <input type="checkbox" class="stars-rating" id="rating2" value="2">
+                    <label for="rating2">★★+</label>
+
+                    <input type="checkbox" class="stars-rating" id="rating3" value="3">
+                    <label for="rating3">★★★+</label>
+
+                    <input type="checkbox" class="stars-rating" id="rating4" value="4">
+                    <label for="rating4">★★★★+</label>
+
+                    <input type="checkbox" class="stars-rating" id="rating5" value="5">
+                    <label for="rating5">★★★★★+</label>
+                </details>
+
+                <details open>
+                    <summary>Price</summary>
+                    <label for="price-amount-over">Over</label>
+                    <input type="number" id="price-amount-over" min="0">
+
+                    <label for="price-amount-below">Below</label>
+                    <input type="number" id="price-amount-below" min="0">
+                </details>
+
+                <button id="clear-filters">Clear All</button>
+
+                <label for="sort-products">Sort By:</label>
+                <select id="sort-products">
+                    <option value="name-asc">Name A-Z</option>
+                    <option value="name-desc">Name Z-A</option>
+                    <option value="price">Price (ascending)</option>
+                    <option value="category">Category</option>
+                </select>
+
+            </div>
+
+            <div id="products">
+                <p id="no-results">No products found.</p>
+            </div>
+        </div>
 
 
-    </div>
+
+        <dialog id="aboutpopup">
+            <h2>About</h2>
+
+            <p><strong>COMP3512-001 Assignment 2</strong></p>
+            <p>An assignment creating a store using JS, CSS, and HTML. <br>
+                <br><strong>Members:</strong> Yusa Al-Azzawi (201753416)
+                <br><br>
+                SuperGrocer is a fake online shop where you can browse, filter, select items and add them to your cart,
+                and check out with different shipping options.
+                <br><br>
+                Utilizses DOM, functions, fetch, and localStorage.
+                <br>
+                It has a theme of blue, dark grey, and white, aiming for a more modern design.
+            </p>
+            <a href="https://github.com/yalaz416/yusaalazzawi-comp3519-assign1" target="_blank" id="aboutpagelink">
+                <strong>View GitHub Repo </strong><br><br>
+            </a>
+            <button id="closeabout">Close About Page</button>
+        </dialog>
+
+
+        <div id="cart">
+            <h2>Shopping Cart</h2>
+            <div id="cart-items">
+            </div>
+            <div id="shipping-options">
+                <h3>Shipping</h3>
+                <select id="shipping-type">
+                    <option value="standard">Standard</option>
+                    <option value="express">Express</option>
+                    <option value="priority">Priority</option>
+                </select>
+
+                <select id="destination">
+                    <option value="canada">Canada</option>
+                    <option value="united-states">United States</option>
+                    <option value="international">International</option>
+                </select>
+
+                <button id="checkoutbtn">Checkout</button>
+            </div>
+
+
+        </div>
+        <div id="product-view">
+            <div id="breadcrumb-nav">
+                <a href="#" id="breadcrumb-home">Home</a> >
+                <a href="#" id="breadcrumb-type"></a> >
+                <span id="breadcrumb-product"></span>
+            </div>
+            <h2 id="product-title"></h2>
+            <p id="product-price"></p>
+            <img id="product-image" src="" alt="Product Image">
+            <p id="product-desc"></p>
+            <p id="product-sku-ratings"></p>
+            <p id="stock"></p>
+            <p id="availabilityStatus"></p>
+            <div id="tags"></div>
+
+
+            <label for="quantity">Quantity:</label>
+            <input type="number" id="quantity" name="quantity" min="1" value="1">
+            <button id="add-to-cart">Add to Cart</button>
+
+            <div id="tabs">
+                <button id="specsbtn">Specifications</button>
+                <button id="reviewsbtn">Reviews</button>
+            </div>
+
+            <div id="specifications">
+                <h3>Specifications</h3>
+                <p id="product-weight"></p>
+                <p id="product-dimensions"></p>
+                <p id="product-warranty"></p>
+                <p id="product-shipping"></p>
+                <p id="product-returns"></p>
+            </div>
+
+            <div id="reviews">
+                <h3>Customer Reviews</h3>
+                <div id="customer-reviews"></div>
+            </div>
+        </div>
+
+        <div id="toaster-message">You checked out!</div>
+
+    </main>
 
     <script type="module" src="script.js"></script>
+
+    <footer>
+        <h2>SuperGrocer 2026</h2>
+        <p>Mount Royal University</p>
+        <p><a href="https://github.com/yalaz416/yusaalazzawi-comp3519-assign1" target="_blank" id="footerpagelink">Github
+                Repo</a></p>
+
+        <p id="footerp">© 2026 SuperGrocer | COMP 3512 Assignment 2</p>
+    </footer>
 </body>
+
 
 </html>
